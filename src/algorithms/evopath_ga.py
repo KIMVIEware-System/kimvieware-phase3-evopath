@@ -130,6 +130,10 @@ class EvoPathGA:
         optimized_indices = [i for i, bit in enumerate(best_ind) if bit == 1]
         optimized_set = [trajectories[i] for i in optimized_indices]
         
+        print(f"\n🎯 SET OPTIMISÉ FINAL ({len(optimized_set)} tests):")
+        for t in optimized_set:
+            print(f"  ⭐ {t.path_id} | Coût: {t.cost:.2f}")
+        
         # Statistics
         stats = self._compute_stats(trajectories, optimized_set, best_fitness_history)
         
